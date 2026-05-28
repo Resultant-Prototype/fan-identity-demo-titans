@@ -1559,26 +1559,26 @@ const UPCOMING_PACING = [
   {"opponent": "Philadelphia Eagles",   "date": "2026-09-20", "daysUntil": daysFrom("2026-09-20"), "pctSold": 79},
   {"opponent": "Houston Texans",        "date": "2026-10-11", "daysUntil": daysFrom("2026-10-11"), "pctSold": 75},
   {"opponent": "Cleveland Browns",      "date": "2026-10-25", "daysUntil": daysFrom("2026-10-25"), "pctSold": 68},
-  // VERIFY: Pittsburgh date 2026-11-08 is a placeholder — check fbschedules.com by May 30
-  {"opponent": "Pittsburgh Steelers",   "date": "2026-11-08", "daysUntil": daysFrom("2026-11-08"), "pctSold": 71},
   {"opponent": "Jacksonville Jaguars",  "date": "2026-11-15", "daysUntil": daysFrom("2026-11-15"), "pctSold": 65},
   {"opponent": "Washington Commanders", "date": "2026-12-06", "daysUntil": daysFrom("2026-12-06"), "pctSold": 63},
   {"opponent": "Indianapolis Colts",    "date": "2026-12-20", "daysUntil": daysFrom("2026-12-20"), "pctSold": 70},
+  // Week 17 — final regular season home game at Nissan Stadium (confirmed Jan 3, 2027)
+  {"opponent": "Pittsburgh Steelers",   "date": "2027-01-03", "daysUntil": daysFrom("2027-01-03"), "pctSold": 88},
 ];
 
 // ── SCHEDULE ───────────────────────────────────
 // 8 confirmed home regular season opponents (2026 NFL schedule announced May 2026)
-// VERIFY: Pittsburgh date 2026-11-08 is a placeholder — update date string if confirmed different
+// Pittsburgh confirmed Week 17, Jan 3, 2027 (final home game at Nissan Stadium)
 const SERIES_SCHEDULE = [
   {"start": "2026-09-13", "opp": "New York Jets",         "lg": "AFC East",  "rival": false, "n": 1, "tier": "featured", "promo": "theme_night", "promoLabel": "Home Opener"},
   {"start": "2026-09-20", "opp": "Philadelphia Eagles",   "lg": "NFC East",  "rival": false, "n": 1, "tier": "featured", "promo": null,           "promoLabel": null},
   {"start": "2026-10-11", "opp": "Houston Texans",        "lg": "AFC South", "rival": true,  "n": 1, "tier": "featured", "promo": null,           "promoLabel": null},
   {"start": "2026-10-25", "opp": "Cleveland Browns",      "lg": "AFC North", "rival": false, "n": 1, "tier": "select",   "promo": "giveaway",     "promoLabel": "Bobblehead Night"},
-  // VERIFY: Pittsburgh date is placeholder — update "start" if confirmed different
-  {"start": "2026-11-08", "opp": "Pittsburgh Steelers",   "lg": "AFC North", "rival": false, "n": 1, "tier": "select",   "promo": null,           "promoLabel": null},
   {"start": "2026-11-15", "opp": "Jacksonville Jaguars",  "lg": "AFC South", "rival": true,  "n": 1, "tier": "select",   "promo": null,           "promoLabel": null},
   {"start": "2026-12-06", "opp": "Washington Commanders", "lg": "NFC East",  "rival": false, "n": 1, "tier": "featured", "promo": "theme_night",  "promoLabel": "Salute to Service"},
   {"start": "2026-12-20", "opp": "Indianapolis Colts",    "lg": "AFC South", "rival": true,  "n": 1, "tier": "featured", "promo": null,           "promoLabel": null},
+  // Week 17 — final regular season home game at Nissan Stadium
+  {"start": "2027-01-03", "opp": "Pittsburgh Steelers",   "lg": "AFC North", "rival": false, "n": 1, "tier": "select",   "promo": null,           "promoLabel": null},
 ];
 
 // ── FAN GEOGRAPHY ──────────────────────────────
