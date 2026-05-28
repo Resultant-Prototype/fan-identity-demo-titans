@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
 """
 tools/from_seating_chart.py
-Convert a raw ticketing-platform seating chart SVG into a simplified
-zone-colored stadium SVG for the fan-identity demo.
+Tennessee Titans adaptation — converts source-svgs/nfl/titans.svg
+(raw Nissan Stadium seating chart with spoly_* polygons) into a
+simplified zone-colored stadium SVG for the fan-identity demo.
 
 Usage:
-    python3 tools/from_seating_chart.py <source.svg> [slug]
+    python3 tools/from_seating_chart.py source-svgs/nfl/titans.svg titans
 
-Example:
-    python3 tools/from_seating_chart.py ~/Downloads/highmark.svg buffalo-bills
+Zone classification:
+    101–146       → Lower Bowl  (#0C2340)
+    202–245       → Club Level  (#1a3a5c)
+    303–344       → Upper Bowl  (#4B92DB)
+    suites_east,
+    suites_west   → Suites      (#C60E29)
 
-The script:
-  1. Parses every <polygon id="spoly_*"> element from the source SVG.
-  2. Classifies each section into a zone by its numeric ID (100s, 200s, 300s)
-     or special names (GL*, RZ*, west_end_suites).
-  3. Scales all coordinates to fit the 900×800 viewBox.
-  4. Draws a colored field overlay (rectangle with rounded corners).
-  5. Writes <slug>-stadium.svg in the current directory.
-
-You still need to update the venue JSON (anchors, zones, gates) separately,
-or use the scaffold output from scaffold_config.py.
+Gates: Gate 4 (north/270°), Gate 1 (east/0°), Gate 9 (south/90°), Gate 6 (west/180°)
+Angle convention: SVG screen coords — y increases downward, so 270° = up (north).
 """
 
 import xml.etree.ElementTree as ET
@@ -46,36 +43,34 @@ def format_points(pts: list[tuple[float, float]]) -> str:
 # ── Zone classification ─────────────────────────────────────────
 
 ZONE_COLORS = {
-    '300 Level Upper':             '#7B9EC1',   # light blue-gray
-    '200 Level Club / Mezzanine':  '#1A5FA0',   # medium Bills blue
-    '100 Level Lower Bowl':        '#00338D',   # Bills royal blue
-    'Suites':                      '#9B2335',   # dark red (premium)
+    'Upper Bowl':  '#4B92DB',   # Titans blue
+    'Club Level':  '#1a3a5c',   # navy mid
+    'Lower Bowl':  '#0C2340',   # Titans navy
+    'Suites':      '#C60E29',   # Titans red (premium)
 }
 
 ZONE_LAYER = {
-    '300 Level Upper':             1,
-    '200 Level Club / Mezzanine':  2,
-    'Suites':                      3,
-    '100 Level Lower Bowl':        4,
+    'Upper Bowl':  1,   # painted first (back)
+    'Suites':      2,
+    'Club Level':  3,
+    'Lower Bowl':  4,   # painted last (front, nearest field)
 }
 
 
 def classify_section(sid: str) -> str:
-    if sid == 'west_end_suites':
-        return '100 Level Lower Bowl'
-    if sid.startswith('GL') or sid.startswith('RZ'):
+    if sid in ('suites_east', 'suites_west'):
         return 'Suites'
     try:
         n = int(sid)
         if 100 <= n <= 199:
-            return '100 Level Lower Bowl'
+            return 'Lower Bowl'
         if 200 <= n <= 299:
-            return '200 Level Club / Mezzanine'
+            return 'Club Level'
         if 300 <= n <= 399:
-            return '300 Level Upper'
+            return 'Upper Bowl'
     except ValueError:
         pass
-    return '300 Level Upper'
+    return 'Upper Bowl'
 
 
 # ── Field / rink overlays ──────────────────────────────────────
@@ -399,7 +394,7 @@ def main():
                           if zone in inner_zone_names]
     else:
         inner_sections = [(sid, pts) for zone, sid, pts in sections
-                          if zone == '100 Level Lower Bowl' and sid != 'west_end_suites']
+                          if zone == 'Lower Bowl']
 
     # Field boundary: find the bounding box of the innermost edge of lower bowl.
     # Simple heuristic: use the 20th/80th percentile of x/y across 100-level coords.
@@ -428,14 +423,10 @@ def main():
 
     # Default gate layout (clockwise from top); caller can edit the JSON directly
     gates = [
-        ('Gate N',  270, '#888888', 'top'),
-        ('Gate NE', 315, '#888888', 'right'),
-        ('Gate E',    0, '#888888', 'right'),
-        ('Gate SE',  45, '#888888', 'bottom'),
-        ('Gate S',   90, '#888888', 'bottom'),
-        ('Gate SW', 135, '#888888', 'bottom'),
-        ('Gate W',  180, '#888888', 'left'),
-        ('Gate NW', 225, '#888888', 'left'),
+        ('Gate 4',  270, '#0C2340', 'top'),     # north side (270° in screen coords = up)
+        ('Gate 1',    0, '#0C2340', 'right'),   # east side
+        ('Gate 9',   90, '#0C2340', 'bottom'),  # south side (90° in screen coords = down)
+        ('Gate 6',  180, '#0C2340', 'left'),    # west side
     ]
 
     def gate_pos(deg):
