@@ -38,8 +38,9 @@ function updateMatchBanner() {
   const fnbOnly  = FANS.filter(f => f.linked_sources === 'FNB').length;
   const avgConf  = linked.reduce((s, f) => s + (f.match_confidence_score || 0), 0) / linked.length;
 
+  const S  = TEAM.fanIdentityScale || 1;
   const el = id => document.getElementById(id);
-  if (el('match-linked-count'))  el('match-linked-count').textContent  = linked.length.toLocaleString();
+  if (el('match-linked-count'))  el('match-linked-count').textContent  = (linked.length * S).toLocaleString();
   if (el('match-confidence'))    el('match-confidence').innerHTML      = `<strong>Match confidence:</strong> ${Math.round(avgConf * 100)}%`;
   if (el('match-tkt-only'))      el('match-tkt-only').innerHTML        = `<strong>Ticket-only:</strong> ${tktOnly.toLocaleString()}`;
   if (el('match-scan-only'))     el('match-scan-only').innerHTML       = `<strong>Scan-only:</strong> ${scanOnly.toLocaleString()}`;

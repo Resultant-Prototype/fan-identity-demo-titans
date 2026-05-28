@@ -1520,13 +1520,14 @@ function renderTab4() {
   const avgConf       = linkedFans.length
     ? linkedFans.reduce((s, x) => s + (x.match_confidence_score || 0), 0) / linkedFans.length : 0;
   const threshold     = getTop10PctThreshold();
+  const S             = TEAM.fanIdentityScale || 1;
 
   renderBANs('t4-bans', [
     { label: 'Cross-Channel Spend / Fan',  value: fmt.currency(Math.round(avgXCS)) },
     { label: '% Scans Matched to Known Fan', value: fmt.pct(pctMatched) },
-    { label: 'Secondary Market Dark Fans', value: String(darkFansCount), lead: true,
+    { label: 'Secondary Market Dark Fans', value: (darkFansCount * S).toLocaleString(), lead: true,
       tooltip: "Fans matched via Gate Scans + F&B only.\nNo Ticketmaster record — STM utilization is undefined for this segment.\nThese buyers are completely invisible to standard CRM without identity resolution." },
-    { label: 'Total Linked Fans',          value: String(linkedFans.length) },
+    { label: 'Total Linked Fans',          value: (linkedFans.length * S).toLocaleString() },
     { label: 'Avg Match Confidence',       value: fmt.pct(avgConf) },
     { label: 'Top Decile Spend Threshold', value: fmt.currency(threshold) },
   ]);
